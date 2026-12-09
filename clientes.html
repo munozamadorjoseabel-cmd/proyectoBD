@@ -1,0 +1,1134 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Clientes | AutoTaller Pro</title>
+    <style>/* ==========================================================================
+   AutoTaller Pro - Hoja de estilos principal (Content/Site.css)
+   Paleta de taller: Negro #1a1a1a, Rojo #d62828, Naranja #f77f00,
+                     Gris #e5e5e5, Blanco #ffffff
+   Tipografía: Oswald (títulos) y Roboto (cuerpo)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+:root {
+    --color-negro: #1a1a1a;
+    --color-negro-suave: #2b2b2b;
+    --color-rojo: #d62828;
+    --color-rojo-hover: #b71c1c;
+    --color-naranja: #f77f00;
+    --color-naranja-hover: #d96b00;
+    --color-gris: #e5e5e5;
+    --color-gris-claro: #f5f5f5;
+    --color-gris-borde: #cccccc;
+    --color-texto: #222222;
+    --color-texto-suave: #555555;
+    --color-blanco: #ffffff;
+    --color-exito-bg: #e6f4ea;
+    --color-exito-borde: #2e7d32;
+    --color-exito-texto: #1b5e20;
+    --color-error-bg: #fdecea;
+    --color-error-borde: #d62828;
+    --color-error-texto: #9e1b1b;
+    --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --sombra-hover: 0 8px 20px rgba(0, 0, 0, 0.14);
+    --radio: 6px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--color-gris);
+    color: var(--color-texto);
+    line-height: 1.5;
+    min-height: 1024px;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, .titulo-fuente {
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================================================
+   Encabezado y Navegación (Site.Master)
+   ========================================================================== */
+.encabezado-principal {
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    border-bottom: 4px solid var(--color-rojo);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.barra-superior {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 70px;
+    flex-wrap: wrap;
+}
+
+.marca-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+}
+
+.marca-logo svg {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+}
+
+.marca-texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.marca-nombre {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--color-blanco);
+}
+
+.marca-nombre span {
+    color: var(--color-naranja);
+}
+
+.marca-subtitulo {
+    font-size: 0.72rem;
+    color: #bbbbbb;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Botón hamburguesa móvil */
+.btn-hamburguesa {
+    display: none;
+    background: transparent;
+    border: 2px solid var(--color-naranja);
+    color: var(--color-blanco);
+    padding: 6px 10px;
+    border-radius: var(--radio);
+    cursor: pointer;
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+/* Menú horizontal y desplegables */
+.nav-principal {
+    display: flex;
+    align-items: center;
+}
+
+.menu-lista {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.menu-item {
+    position: relative;
+}
+
+.menu-enlace {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 22px 13px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--color-blanco);
+    transition: background-color 0.2s, color 0.2s;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.menu-enlace:hover,
+.menu-item:hover > .menu-enlace {
+    background-color: var(--color-negro-suave);
+    color: var(--color-naranja);
+}
+
+.menu-flecha {
+    font-size: 0.65rem;
+    opacity: 0.8;
+}
+
+/* Submenú desplegable */
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    background-color: var(--color-negro-suave);
+    border-top: 3px solid var(--color-naranja);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    list-style: none;
+    z-index: 1100;
+    border-radius: 0 0 var(--radio) var(--radio);
+}
+
+.menu-item:hover > .submenu,
+.menu-item.abierto > .submenu {
+    display: block;
+}
+
+.submenu li a {
+    display: block;
+    padding: 11px 16px;
+    font-size: 0.9rem;
+    color: #eeeeee;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background-color 0.15s, padding-left 0.15s;
+}
+
+.submenu li:last-child a {
+    border-bottom: none;
+}
+
+.submenu li a:hover {
+    background-color: var(--color-rojo);
+    color: var(--color-blanco);
+    padding-left: 22px;
+}
+
+/* ==========================================================================
+   Contenedor Principal y Pie de Página
+   ========================================================================== */
+.contenedor-principal {
+    max-width: 1280px;
+    width: 100%;
+    margin: 28px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+.pie-pagina {
+    background-color: var(--color-negro);
+    color: #cccccc;
+    border-top: 3px solid var(--color-naranja);
+    padding: 18px 20px;
+    margin-top: auto;
+    font-size: 0.88rem;
+}
+
+.pie-contenido {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pie-contenido strong {
+    color: var(--color-blanco);
+}
+
+/* ==========================================================================
+   Enlace visible para regresar al inicio
+   ========================================================================== */
+.enlace-inicio {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    padding: 8px 14px;
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    border-radius: var(--radio);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.92rem;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.enlace-inicio:hover {
+    background-color: var(--color-rojo);
+    transform: translateX(-2px);
+}
+
+/* ==========================================================================
+   Banner Compacto y Cuadrícula de Inicio (Default.aspx)
+   ========================================================================== */
+.banner-compacto {
+    background: linear-gradient(135deg, var(--color-negro) 0%, #2c2c2c 70%, #3d1818 100%);
+    color: var(--color-blanco);
+    padding: 20px 26px;
+    border-radius: var(--radio);
+    border-left: 5px solid var(--color-rojo);
+    margin-bottom: 36px;
+    box-shadow: var(--sombra-suave);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+}
+
+.banner-compacto h1 {
+    font-size: 1.65rem;
+    margin: 0;
+}
+
+.banner-compacto h1 span {
+    color: var(--color-naranja);
+}
+
+.banner-compacto p {
+    color: #cccccc;
+    font-size: 0.94rem;
+    margin: 0;
+}
+
+.bloque-inicio {
+    margin-bottom: 42px;
+}
+
+.seccion-discreta {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-texto-suave);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--color-gris-borde);
+}
+
+.grid-5col {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+/* Tarjetas grandes: Operación diaria (solo ícono y título) */
+.tarjeta-grande {
+    background-color: var(--color-blanco);
+    border-radius: var(--radio);
+    padding: 28px 16px;
+    box-shadow: var(--sombra-suave);
+    border-top: 4px solid var(--color-rojo);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta-grande .tarjeta-icono {
+    width: 52px;
+    height: 52px;
+    font-size: 1.75rem;
+}
+
+.tarjeta-grande h3 {
+    font-size: 1.08rem;
+    color: var(--color-negro);
+    margin: 0;
+}
+
+/* Tarjetas medianas: Taller (ícono, título y descripción corta) */
+.tarjeta-mediana {
+    background-color: var(--color-blanco);
+    border-radius: var(--radio);
+    padding: 18px 16px;
+    box-shadow: var(--sombra-suave);
+    border-top: 3px solid var(--color-negro);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta-mediana .tarjeta-icono {
+    width: 38px;
+    height: 38px;
+    font-size: 1.3rem;
+}
+
+.tarjeta-mediana h3 {
+    font-size: 1rem;
+    color: var(--color-negro);
+    margin: 0;
+}
+
+.tarjeta-mediana p {
+    font-size: 0.83rem;
+    color: var(--color-texto-suave);
+    margin: 0;
+}
+
+.tarjeta-grande:hover,
+.tarjeta-mediana:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-hover);
+    border-top-color: var(--color-naranja);
+}
+
+.tarjeta-icono {
+    border-radius: var(--radio);
+    background-color: var(--color-gris-claro);
+    border: 1px solid var(--color-gris);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Botones pequeños: Catálogos en una fila */
+.fila-catalogos {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.btn-catalogo {
+    background-color: var(--color-blanco);
+    color: var(--color-negro);
+    border: 1px solid var(--color-gris-borde);
+    border-left: 3px solid var(--color-negro);
+    border-radius: var(--radio);
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.92rem;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-catalogo:hover {
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    border-left-color: var(--color-naranja);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Componentes Reutilizables para Pantallas CRUD
+   ========================================================================== */
+.tarjeta {
+    background-color: var(--color-blanco);
+    border-radius: var(--radio);
+    padding: 24px;
+    box-shadow: var(--sombra-suave);
+    border-top: 4px solid var(--color-rojo);
+    margin-bottom: 24px;
+}
+
+.tarjeta-titulo {
+    font-size: 1.5rem;
+    color: var(--color-negro);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--color-gris);
+}
+
+/* Pestañas (Insertar / Consultar / Modificar / Eliminar) */
+.pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 22px;
+    border-bottom: 3px solid var(--color-negro);
+    padding-bottom: 0;
+}
+
+.pestana-btn {
+    padding: 10px 20px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.98rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background-color: var(--color-gris);
+    color: var(--color-negro);
+    border: none;
+    border-radius: var(--radio) var(--radio) 0 0;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.pestana-btn:hover {
+    background-color: #d4d4d4;
+}
+
+.pestana-btn.activa {
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    border-top: 3px solid var(--color-naranja);
+}
+
+/* Formulario en rejilla de 2 columnas */
+.formulario {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 22px;
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-grupo.ancho-completo {
+    grid-column: 1 / -1;
+}
+
+.campo-grupo label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--color-negro);
+}
+
+.campo-grupo input[type="text"],
+.campo-grupo input[type="number"],
+.campo-grupo input[type="email"],
+.campo-grupo input[type="date"],
+.campo-grupo input[type="password"],
+.campo-grupo select,
+.campo-grupo textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-gris-borde);
+    border-radius: var(--radio);
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.95rem;
+    background-color: var(--color-blanco);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo-grupo input:focus,
+.campo-grupo select:focus,
+.campo-grupo textarea:focus {
+    outline: none;
+    border-color: var(--color-naranja);
+    box-shadow: 0 0 0 3px rgba(247, 127, 0, 0.2);
+}
+
+.campo-error {
+    color: var(--color-rojo);
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.acciones-formulario {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* Botones */
+.btn-primario,
+.btn-secundario,
+.btn-peligro {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radio);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.98rem;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primario {
+    background-color: var(--color-rojo);
+    color: var(--color-blanco);
+}
+
+.btn-primario:hover {
+    background-color: var(--color-rojo-hover);
+}
+
+.btn-secundario {
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+}
+
+.btn-secundario:hover {
+    background-color: #3a3a3a;
+}
+
+.btn-peligro {
+    background-color: var(--color-naranja);
+    color: var(--color-negro);
+    font-weight: 700;
+}
+
+.btn-peligro:hover {
+    background-color: var(--color-naranja-hover);
+    color: var(--color-blanco);
+}
+
+.btn-primario:active,
+.btn-secundario:active,
+.btn-peligro:active {
+    transform: scale(0.98);
+}
+
+/* Mensajes de éxito y error */
+.mensaje-exito,
+.mensaje-error {
+    padding: 13px 16px;
+    border-radius: var(--radio);
+    margin-bottom: 18px;
+    font-weight: 500;
+    font-size: 0.94rem;
+    border-left: 5px solid;
+    display: block;
+}
+
+.mensaje-exito {
+    background-color: var(--color-exito-bg);
+    border-color: var(--color-exito-borde);
+    color: var(--color-exito-texto);
+}
+
+.mensaje-error {
+    background-color: var(--color-error-bg);
+    border-color: var(--color-error-borde);
+    color: var(--color-error-texto);
+}
+
+/* Tabla de datos (GridView) */
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 16px;
+    border-radius: var(--radio);
+    border: 1px solid var(--color-gris);
+}
+
+.tabla-datos {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    background-color: var(--color-blanco);
+}
+
+.tabla-datos th {
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    font-family: 'Oswald', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 3px solid var(--color-naranja);
+}
+
+.tabla-datos td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--color-gris);
+    color: var(--color-texto);
+}
+
+.tabla-datos tr:nth-child(even) td {
+    background-color: #f9f9f9;
+}
+
+.tabla-datos tr:hover td {
+    background-color: #fff3e0;
+}
+
+/* Paginación estilizada de GridView */
+.tabla-datos .paginacion td,
+.tabla-paginacion td {
+    background-color: var(--color-gris-claro) !important;
+    padding: 10px 14px;
+    text-align: center;
+}
+
+.tabla-datos .paginacion table,
+.tabla-paginacion table {
+    margin: 0 auto;
+}
+
+.tabla-datos .paginacion a,
+.tabla-datos .paginacion span,
+.tabla-paginacion a,
+.tabla-paginacion span {
+    display: inline-block;
+    padding: 5px 11px;
+    margin: 0 2px;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.88rem;
+}
+
+.tabla-datos .paginacion a,
+.tabla-paginacion a {
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-gris-borde);
+    color: var(--color-negro);
+}
+
+.tabla-datos .paginacion a:hover,
+.tabla-paginacion a:hover {
+    background-color: var(--color-naranja);
+    color: var(--color-blanco);
+    border-color: var(--color-naranja);
+}
+
+.tabla-datos .paginacion span,
+.tabla-paginacion span {
+    background-color: var(--color-rojo);
+    color: var(--color-blanco);
+    border: 1px solid var(--color-rojo);
+}
+
+/* ==========================================================================
+   Diseño Responsivo
+   ========================================================================== */
+@media (max-width: 992px) {
+    .btn-hamburguesa {
+        display: block;
+    }
+
+    .nav-principal {
+        display: none;
+        width: 100%;
+        padding-bottom: 12px;
+    }
+
+    .nav-principal.activo {
+        display: block;
+    }
+
+    .menu-lista {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+    }
+
+    .menu-enlace {
+        padding: 12px 14px;
+        justify-content: space-between;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .submenu {
+        position: static;
+        box-shadow: none;
+        border-top: none;
+        border-left: 3px solid var(--color-naranja);
+        margin-left: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-5col,
+    .fila-catalogos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .banner-compacto {
+        padding: 16px 18px;
+        margin-bottom: 26px;
+    }
+
+    .pie-contenido {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+    <!-- Encabezado principal (Site.Master) -->
+    <header class="encabezado-principal">
+        <div class="barra-superior">
+            <a href="../inicio/Default.html" class="marca-logo">
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="32" cy="32" r="28" stroke="#f77f00" stroke-width="4" fill="#2b2b2b"></circle>
+                    <path d="M41.5 22.5L36 28L30 22L35.5 16.5C32.2 15.6 28.5 16.4 25.9 19C23.1 21.8 22.4 25.9 23.7 29.3L14.5 38.5C13.3 39.7 13.3 41.7 14.5 42.9L18.1 46.5C19.3 47.7 21.3 47.7 22.5 46.5L31.7 37.3C35.1 38.6 39.2 37.9 42 35.1C44.6 32.5 45.4 28.8 44.5 25.5L41.5 22.5Z" fill="#d62828" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"></path>
+                </svg>
+                <div class="marca-texto">
+                    <span class="marca-nombre">AutoTaller <span>Pro</span></span>
+                    <span class="marca-subtitulo">Gestión Integral de Taller</span>
+                </div>
+            </a>
+
+            <button type="button" class="btn-hamburguesa" id="btnMenuMovil" aria-label="Abrir menú">☰</button>
+
+            <nav class="nav-principal" id="navPrincipal">
+               
+        
+    </header>
+
+    <!-- Contenido principal (Cliente.aspx) -->
+    <main class="contenedor-principal">
+        <a href="Inicio.html" class="enlace-inicio">← Regresar al inicio</a>
+
+        <div class="tarjeta">
+            <h1 class="tarjeta-titulo">Gestión de Clientes</h1>
+
+            <!-- Pestañas CRUD -->
+            <div class="pestanas" role="tablist">
+                <button type="button" class="pestana-btn activa" data-tab="tab-insertar">Insertar</button>
+                <button type="button" class="pestana-btn" data-tab="tab-consultar">Consultar</button>
+                <button type="button" class="pestana-btn" data-tab="tab-modificar">Modificar</button>
+                <button type="button" class="pestana-btn" data-tab="tab-eliminar">Eliminar</button>
+            </div>
+            <!-- Panel Insertar -->
+            <section id="tab-insertar" class="panel-tab">
+                <div class="formulario">
+                    <div class="campo-grupo">
+                        <label for="txtDocumento">Documento *</label>
+                        <input type="text" id="txtDocumento" placeholder="Ej. CLI003">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="txtNombre">Nombre *</label>
+                        <input type="text" id="txtNombre" placeholder="Ej. Carlos">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="txtApellidoPaterno">Apellido Paterno *</label>
+                        <input type="text" id="txtApellidoPaterno" placeholder="Ej. Mendoza">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="txtApellidoMaterno">Apellido Materno</label>
+                        <input type="text" id="txtApellidoMaterno" placeholder="Ej. Ruiz">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="txtTelefono">Teléfono (10 dígitos) *</label>
+                        <input type="text" id="txtTelefono" placeholder="Ej. 5512345678">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="txtCorreo">Correo Electrónico *</label>
+                        <input type="email" id="txtCorreo" placeholder="Ej. carlos@correo.com">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="txtFechaRegistro">Fecha de Registro *</label>
+                        <input type="date" id="txtFechaRegistro" value="2026-12-06">
+                    </div>
+                    <div class="campo-grupo ancho-completo">
+                        <label for="txtDireccion">Dirección *</label>
+                        <input type="text" id="txtDireccion" placeholder="Calle, número, colonia y ciudad">
+                    </div>
+                    <div class="campo-grupo">
+                        <label><input type="checkbox" id="chkActivo" checked> Cliente activo</label>
+                    </div>
+                    <div class="acciones-formulario">
+                        <button type="button" class="btn-primario" id="btnGuardar">Guardar Cliente</button>
+                        <button type="button" class="btn-secundario" id="btnLimpiar">Limpiar Campos</button>
+                    </div>
+                </div>
+            </section>
+            <!-- Panel Consultar -->
+            <section id="tab-consultar" class="panel-tab" style="display: none;">
+                <div class="formulario" style="margin-bottom: 18px;">
+                    <div class="campo-grupo">
+                        <label for="txtBuscarId">Buscar por ID de Cliente</label>
+                        <input type="number" id="txtBuscarId" min="1" placeholder="Ej. 1">
+                    </div>
+                    <div class="acciones-formulario">
+                        <button type="button" class="btn-primario" id="btnBuscar">Buscar por ID</button>
+                        <button type="button" class="btn-secundario" id="btnTodos">Mostrar Todos</button>
+                    </div>
+                </div>
+                <div class="tabla-contenedor">
+                    <table class="tabla-datos">
+                        <thead>
+                            <tr>
+                                <th>id_cliente</th>
+                                <th>documento</th>
+                                <th>nombre</th>
+                                <th>apellido_paterno</th>
+                                <th>apellido_materno</th>
+                                <th>telefono</th>
+                                <th>correo</th>
+                                <th>direccion</th>
+                                <th>fecha_registro</th>
+                                <th>activo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyClientes"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Panel Modificar -->
+            <section id="tab-modificar" class="panel-tab" style="display: none;">
+                <div class="formulario">
+                    <div class="campo-grupo">
+                        <label for="txtModId">ID Cliente *</label>
+                        <input type="number" id="txtModId" min="1" placeholder="Ingresa ID y presiona Cargar">
+                    </div>
+                    <div class="campo-grupo" style="justify-content: flex-end;">
+                        <button type="button" class="btn-secundario" id="btnCargar">Cargar Datos</button>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="txtModDocumento">Documento *</label>
+                        <input type="text" id="txtModDocumento">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="txtModNombre">Nombre *</label>
+                        <input type="text" id="txtModNombre">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="txtModPaterno">Apellido Paterno *</label>
+                        <input type="text" id="txtModPaterno">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="txtModMaterno">Apellido Materno</label>
+                        <input type="text" id="txtModMaterno">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="txtModTelefono">Teléfono (10 dígitos) *</label>
+                        <input type="text" id="txtModTelefono">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="txtModCorreo">Correo Electrónico *</label>
+                        <input type="email" id="txtModCorreo">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="txtModFecha">Fecha de Registro *</label>
+                        <input type="date" id="txtModFecha">
+                    </div>
+                    <div class="campo-grupo">
+                        <label><input type="checkbox" id="chkModActivo" checked> Cliente activo</label>
+                    </div>
+                    <div class="campo-grupo ancho-completo">
+                        <label for="txtModDireccion">Dirección *</label>
+                        <input type="text" id="txtModDireccion">
+                    </div>
+                    <div class="acciones-formulario">
+                        <button type="button" class="btn-primario" id="btnActualizar">Actualizar Cliente</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel Eliminar -->
+            <section id="tab-eliminar" class="panel-tab" style="display: none;">
+                <div class="formulario">
+                    <div class="campo-grupo">
+                        <label for="txtElimId">ID Cliente a Eliminar *</label>
+                        <input type="number" id="txtElimId" min="1" placeholder="Ej. 1">
+                    </div>
+                    <div class="acciones-formulario">
+                        <button type="button" class="btn-peligro" id="btnEliminar">Eliminar Cliente</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pie de página (Site.Master) -->
+            <footer class="pie-pagina">
+                <div class="pie-contenido">
+                    <div><strong>AutoTaller Pro</strong> — Sistema de Gestión de Taller Mecánico (ASP.NET Web Forms)</div>
+                    <div>Desarrollado por: <strong>[Nombre del Alumno]</strong> • © 2026</div>
+                </div>
+            </footer>
+
+            <script>
+                (function () {
+                // Si la página no se abre desde el servidor Node, apunta a él directamente
+                var API = (location.protocol === 'file:' || location.port !== '3000')
+                ? 'http://localhost:3000' : '';
+
+                var g = function (id) { return document.getElementById(id); };
+
+                // ---------- Utilidades ----------
+                async function api(url, opciones) {
+                try {
+                var r = await fetch(API + url, opciones);
+                var datos = await r.json();
+                if (!r.ok && !datos.error) datos.error = 'Error ' + r.status;
+                return datos;
+                } catch (e) {
+                return { error: 'No se pudo conectar con el servidor. ¿Ejecutaste "node server.js" y abriste http://localhost:3000?' };
+                }
+                }
+
+                function json(metodo, cuerpo) {
+                return {
+                method: metodo,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(cuerpo)
+                };
+                }
+
+                function esc(t) {
+                return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+                });
+                }
+
+                // ---------- Pestañas ----------
+                var tabs = document.querySelectorAll('.pestana-btn');
+                var panels = document.querySelectorAll('.panel-tab');
+                tabs.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                tabs.forEach(function (b) { b.classList.remove('activa'); });
+                panels.forEach(function (p) { p.style.display = 'none'; });
+                this.classList.add('activa');
+                var destino = this.getAttribute('data-tab');
+                g(destino).style.display = 'block';
+                if (destino === 'tab-consultar') cargarTodos();
+                });
+                });
+
+                // ---------- INSERTAR ----------
+                function limpiarInsertar() {
+                ['txtDocumento', 'txtNombre', 'txtApellidoPaterno', 'txtApellidoMaterno',
+                'txtTelefono', 'txtCorreo', 'txtDireccion'].forEach(function (i) { g(i).value = ''; });
+                g('chkActivo').checked = true;
+                }
+
+                g('btnGuardar').addEventListener('click', async function () {
+                var res = await api('/api/clientes', json('POST', {
+                documento: g('txtDocumento').value.trim(),
+                nombre: g('txtNombre').value.trim(),
+                apellido_paterno: g('txtApellidoPaterno').value.trim(),
+                apellido_materno: g('txtApellidoMaterno').value.trim(),
+                telefono: g('txtTelefono').value.trim(),
+                correo: g('txtCorreo').value.trim(),
+                fecha_registro: g('txtFechaRegistro').value,
+                direccion: g('txtDireccion').value.trim(),
+                activo: g('chkActivo').checked
+                }));
+                if (res.ok) { alert('Cliente guardado'); limpiarInsertar(); }
+                else alert('Error: ' + res.error);
+                });
+                g('btnLimpiar').addEventListener('click', limpiarInsertar);
+
+                // ---------- CONSULTAR ----------
+                function pintarTabla(filas) {
+                var tb = g('tbodyClientes');
+                if (!filas.length) {
+                tb.innerHTML = '<tr><td colspan="10">Sin resultados.</td></tr>';
+                return;
+                }
+                tb.innerHTML = filas.map(function (c) {
+                return '<tr>' +
+                '<td>' + esc(c.id_cliente) + '</td>' +
+                '<td>' + esc(c.documento) + '</td>' +
+                '<td>' + esc(c.nombre) + '</td>' +
+                '<td>' + esc(c.apellido_paterno) + '</td>' +
+                '<td>' + esc(c.apellido_materno) + '</td>' +
+                '<td>' + esc(c.telefono) + '</td>' +
+                '<td>' + esc(c.correo) + '</td>' +
+                '<td>' + esc(c.direccion) + '</td>' +
+                '<td>' + esc(c.fecha_registro) + '</td>' +
+                '<td>' + (c.activo ? 'Sí' : 'No') + '</td>' +
+                '</tr>';
+                }).join('');
+                }
+
+                async function cargarTodos() {
+                var res = await api('/api/clientes');
+                if (res.error) return alert('Error: ' + res.error);
+                pintarTabla(res);
+                }
+
+                g('btnTodos').addEventListener('click', cargarTodos);
+
+                g('btnBuscar').addEventListener('click', async function () {
+                var id = g('txtBuscarId').value;
+                if (!id) return alert('Ingresa un ID.');
+                var res = await api('/api/clientes/' + encodeURIComponent(id));
+                if (res.error) return alert('Error: ' + res.error);
+                pintarTabla(res);
+                });
+
+                // ---------- MODIFICAR ----------
+                g('btnCargar').addEventListener('click', async function () {
+                var id = g('txtModId').value;
+                if (!id) return alert('Ingresa un ID.');
+                var res = await api('/api/clientes/' + encodeURIComponent(id));
+                if (res.error) return alert('Error: ' + res.error);
+                if (!res.length) return alert('No existe un cliente con ese ID.');
+                var c = res[0];
+                g('txtModDocumento').value = c.documento;
+                g('txtModNombre').value = c.nombre;
+                g('txtModPaterno').value = c.apellido_paterno;
+                g('txtModMaterno').value = c.apellido_materno;
+                g('txtModTelefono').value = c.telefono;
+                g('txtModCorreo').value = c.correo;
+                g('txtModFecha').value = c.fecha_registro;
+                g('txtModDireccion').value = c.direccion;
+                g('chkModActivo').checked = !!c.activo;
+                });
+
+                g('btnActualizar').addEventListener('click', async function () {
+                var id = g('txtModId').value;
+                if (!id) return alert('Ingresa un ID y carga los datos primero.');
+                var res = await api('/api/clientes/' + encodeURIComponent(id), json('PUT', {
+                documento: g('txtModDocumento').value.trim(),
+                nombre: g('txtModNombre').value.trim(),
+                apellido_paterno: g('txtModPaterno').value.trim(),
+                apellido_materno: g('txtModMaterno').value.trim(),
+                telefono: g('txtModTelefono').value.trim(),
+                correo: g('txtModCorreo').value.trim(),
+                fecha_registro: g('txtModFecha').value,
+                direccion: g('txtModDireccion').value.trim(),
+                activo: g('chkModActivo').checked
+                }));
+                if (res.ok) alert('Cliente actualizado');
+                else alert('Error: ' + (res.error || 'No se encontró el cliente.'));
+                });
+
+                // ---------- ELIMINAR ----------
+                g('btnEliminar').addEventListener('click', async function () {
+                var id = g('txtElimId').value;
+                if (!id) return alert('Ingresa un ID.');
+                if (!confirm('¿Eliminar el cliente ' + id + '?')) return;
+                var res = await api('/api/clientes/' + encodeURIComponent(id), { method: 'DELETE' });
+                if (res.ok) { alert('Cliente eliminado'); g('txtElimId').value = ''; }
+                else alert('Error: ' + (res.error || 'No se encontró el cliente.'));
+                });
+                })();
+            </script>
+
+
+</body></html>
